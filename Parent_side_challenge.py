@@ -312,13 +312,12 @@ while True:
 
 
 
-'''
-gesture = accelerometer.current_gesture()
-    if gesture == 'shake':
-        display.show(' bebe agite ')
-        if gesture == 'shake':
-            display.show(' eveille ')
-    if gesture == 'freefall'   :
-        display.show('ERROR bebi tombe')
+#CODE EVEIL MOUVEMENT (PARENT)
 
-'''
+gesture = accelerometer.current_gesture()
+if gesture == 'shake':
+    radio.send('shake')
+    if gesture == 'shake':
+        radio.send('shake_x2')
+if gesture == 'freefall':
+    radio.send('freefall')

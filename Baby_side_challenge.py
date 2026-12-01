@@ -186,3 +186,14 @@ while True:
                     sleep(15000)
                     attempts = 0
                     display.clear()
+
+
+#CODE EVEIL MOUVEMENT (ENFANT)
+        
+if message == "freefall" :
+    display.show(' BEBI mort ')
+if message == 'shake':
+    display.show(' bebe agite ')
+if message == 'shake_x2' : 
+    display.show(' eveil ')
+
