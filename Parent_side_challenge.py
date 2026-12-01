@@ -3,6 +3,8 @@ import radio
 import random
 import music
 import time
+import speech
+
 
 #Can be used to filter the communication, only the ones with the same parameters will receive messages
 #radio.config(group=23, channel=2, address=0x11111111)
@@ -192,8 +194,6 @@ def main():
         display.show(" Mouvement ")
 
 
-radio.on()
-
 def vigenere(message, key, decryption=False):
     text = ""
     key_length = len(key)
@@ -220,8 +220,6 @@ def vigenere(message, key, decryption=False):
             text += char
 
     return text
-
-KEY = "KEYWORD"
 
 while True:
     packet = radio.receive()

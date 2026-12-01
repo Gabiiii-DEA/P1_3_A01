@@ -133,10 +133,6 @@ def establish_connexion(key):
 def main():
     return True
 
-
-from microbit import *
-import radio
-
 radio.on()
 
 def vigenere(message, key, decryption=False):
