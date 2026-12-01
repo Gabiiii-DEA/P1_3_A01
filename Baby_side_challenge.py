@@ -2,7 +2,7 @@ from microbit import *
 import radio
 import random
 import music
-
+import speech
 #Can be used to filter the communication, only the ones with the same parameters will receive messages
 #radio.config(group=23, channel=2, address=0x11111111)
 #default : channel=7 (0-83), address = 0x75626974, group = 0 (0-255)
@@ -133,46 +133,26 @@ def establish_connexion(key):
 def main():
     return True
 
-
-from microbit import *
-import radio
-import music
-import speech
 radio.on()
-radio.config(group=23)
-while True:
-    microphone.set_threshold(SoundEvent.QUIET, 115)
-    microphone.set_threshold(SoundEvent.LOUD, 150)
-    if microphone.current_event() == SoundEvent.QUIET : 
-        radio.send("Test1")
-    if microphone.current_event() == SoundEvent.LOUD :
-        radio.send("Test2")
-        
-        
-    
-    radio.on()
-    radio.config(group=1)
 
-    real_password = 1211
-    secret_key = 739
-    counter = 1
-    attempts = 0
+def vigenere(message, key, decryption=False):
+    text = ""
+    key_length = len(key)
+    key_as_int = [ord(k) for k in key]
 
-    while True:
-        message = radio.receive()
-        
-        if message is not None:
-            expected_token = str((real_password * secret_key) + counter)
-            
-            if message == expected_token:
-            
-                attempts = 0
-                counter += 1
-                display.show(Image.YES)
-                
-            
-                sleep(2000)
-                display.clear()
+    for i, char in enumerate(str(message)):
+        key_index = i % key_length
+
+        if char.isalpha():
+            if decryption:
+                modified_char = chr((ord(char.upper()) - key_as_int[key_index] + 26) % 26 + ord('A'))
+            else:
+                modified_char = chr((ord(char.upper()) + key_as_int[key_index] - 26) % 26 + ord('A'))
+            text += modified_char
+
+        elif char.isdigit():
+            if decryption:
+                modified_char = str((int(char) - key_as_int[key_index]) % 10)
             else:
             
                 attempts += 1
@@ -186,14 +166,3 @@ while True:
                     sleep(15000)
                     attempts = 0
                     display.clear()
-
-
-#CODE EVEIL MOUVEMENT (ENFANT)
-        
-if message == "freefall" :
-    display.show(' BEBI mort ')
-if message == 'shake':
-    display.show(' bebe agite ')
-if message == 'shake_x2' : 
-    display.show(' eveil ')
-
