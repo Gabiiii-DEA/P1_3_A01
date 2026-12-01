@@ -7,6 +7,8 @@ import speech
 #radio.config(group=23, channel=2, address=0x11111111)
 #default : channel=7 (0-83), address = 0x75626974, group = 0 (0-255)
 
+radio.on()
+radio.config(group=1)
 
 
 def hashing(string):
@@ -119,6 +121,7 @@ def calculate_challenge_response(challenge):
     :param (str) challenge:            Challenge reçu
 	:return (srt)challenge_response:   Réponse au challenge
     """
+
     
 #Ask for a new connection with a micro:bit of the same group
 def establish_connexion(key):
@@ -131,38 +134,10 @@ def establish_connexion(key):
     """
 
 def main():
-    return True
-
-radio.on()
-
-def vigenere(message, key, decryption=False):
-    text = ""
-    key_length = len(key)
-    key_as_int = [ord(k) for k in key]
-
-    for i, char in enumerate(str(message)):
-        key_index = i % key_length
-
-        if char.isalpha():
-            if decryption:
-                modified_char = chr((ord(char.upper()) - key_as_int[key_index] + 26) % 26 + ord('A'))
-            else:
-                modified_char = chr((ord(char.upper()) + key_as_int[key_index] - 26) % 26 + ord('A'))
-            text += modified_char
-
-        elif char.isdigit():
-            if decryption:
-                modified_char = str((int(char) - key_as_int[key_index]) % 10)
-            else:
-            
-                attempts += 1
-                display.show(Image.NO)
-                sleep(1000)
-                display.clear()
-                
-            
-                if attempts >= 3:
-                    display.show(Image.SKULL)
-                    sleep(15000)
-                    attempts = 0
-                    display.clear()
+    while True:
+        microphone.set_threshold(SoundEvent.QUIET, 115)
+        microphone.set_threshold(SoundEvent.LOUD, 150)
+        if microphone.current_event() == SoundEvent.QUIET : 
+            radio.send("Test1")
+        if microphone.current_event() == SoundEvent.LOUD :
+            radio.send("Test2")

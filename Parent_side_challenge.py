@@ -131,9 +131,6 @@ def receive_packet(packet_received, key):
     """
     
 
-
-
-
 #Calculate the challenge response
 def calculate_challenge_response(challenge):
     """
@@ -194,33 +191,6 @@ def main():
         display.show(" Mouvement ")
 
 
-def vigenere(message, key, decryption=False):
-    text = ""
-    key_length = len(key)
-    key_as_int = [ord(k) for k in key]
-
-    for i, char in enumerate(str(message)):
-        key_index = i % key_length
-
-        if char.isalpha():
-            if decryption:
-                modified_char = chr((ord(char.upper()) - key_as_int[key_index] + 26) % 26 + ord('A'))
-            else:
-                modified_char = chr((ord(char.upper()) + key_as_int[key_index] - 26) % 26 + ord('A'))
-            text += modified_char
-
-        elif char.isdigit():
-            if decryption:
-                modified_char = str((int(char) - key_as_int[key_index]) % 10)
-            else:
-                modified_char = str((int(char) + key_as_int[key_index]) % 10)
-            text += modified_char
-
-        else:
-            text += char
-
-    return text
-
 while True:
     packet = radio.receive()
 
@@ -234,7 +204,7 @@ while True:
 
 
         #CODE PARTIE INTERFACE / DE ANDRADE GABRIEL    
-        while password == True:
+        while True:
 
             if button_a.is_pressed() and resetOption == False:
                 display.clear()
@@ -293,9 +263,12 @@ while True:
                 display.scroll("Value is ")
                 display.show(amountOfMilk)
 
-
-
-
+        microphone.set_threshold(SoundEvent.QUIET, 115)
+        microphone.set_threshold(SoundEvent.LOUD, 150)
+        if microphone.current_event() == SoundEvent.QUIET : 
+            radio.send("Test1")
+        if microphone.current_event() == SoundEvent.LOUD :
+            radio.send("Test2")
 
 #CODE EVEIL MOUVEMENT (PARENT)
 
