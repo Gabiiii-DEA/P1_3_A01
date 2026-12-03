@@ -158,9 +158,7 @@ def receive_packet(packet_received, key):
          lenght = ''
          message = ''
          return (str(type), int(lenght), str(message))
-
     
-
 #Calculate the challenge response
 def calculate_challenge_response(challenge):
     """
@@ -169,9 +167,8 @@ def calculate_challenge_response(challenge):
     :param (str) challenge:            Challenge reçu
 	:return (srt)challenge_response:   Réponse au challenge
     """
-    
-    
-    challenge_response = random.seed(challenge)
+    random.seed(challenge)
+    challenge_response = random.randint(1000, 9999)
     return str(challenge_response)
 
 
@@ -184,20 +181,7 @@ def respond_to_connexion_request(key):
     :param (str) key:                   Clé de chiffrement
 	:return (srt) challenge_response:   Réponse au challenge
     """
-
-#Ask for a new connection with a micro:bit of the same group
-def establish_connexion(key):
-    """
-    Etablissement de la connexion avec l'autre micro:bit
-    Si il y a une erreur, la valeur de retour est vide
-
-    :param (str) key:                  Clé de chiffrement
-	:return (srt)challenge_response:   Réponse au challenge
-    """
-
-
-
-
+      
 
 
 def main():
@@ -214,10 +198,8 @@ def main():
         count = 0
         amountOfMilk = 0
 
-        input_code = ""
-        secret_key = 739
-        counter = 1
-        password = False
+#CONNEXION ENTRE LES DEUX BE:BI
+
 
 
 #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
@@ -289,7 +271,7 @@ def main():
             display.show(' LAMPE ')
 
 
-    #CODE PARTIE INTERFACE / DE ANDRADE GABRIEL    
+    #CODE PARTIE INTERFACE POUR COMPTEUR DE LAIT / DE ANDRADE GABRIEL    
 
 
         if button_a.is_pressed() and resetOption == False:

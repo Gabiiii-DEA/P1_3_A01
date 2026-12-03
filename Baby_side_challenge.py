@@ -84,6 +84,9 @@ def send_packet(key, type, content):
            (str) content:   Données à envoyer
 	:return none
     """
+    packet_to_send = str(type + "|" + len(content) + "|" + content)
+    encrypted_packet = vigenere(packet_to_send, key, False)
+    radio.send(encrypted_packet)
 
 #Decrypt and unpack the packet received and return the fields value
 def unpack_data(encrypted_packet, key):
@@ -97,6 +100,12 @@ def unpack_data(encrypted_packet, key):
             (int)lenght:           Longueur de la donnée en caractères
             (str) message:         Données reçues
     """
+    decrypted_packet = vigenere(encrypted_packet, key ,True)
+    tab = decrypted_packet.split("|")
+    type = tab[0]
+    length = tab[1]
+    message = tab[2] 
+    return (type, length, message)
 
 
 #Unpack the packet, check the validity and return the type, length and content
@@ -112,6 +121,13 @@ def receive_packet(packet_received, key):
             (int)lenght:           Longueur de la donnée en caractère
             (str) message:         Données reçue
     """
+    try :
+        return unpack_data(packet_received, key)
+    except:
+         type = ''
+         lenght = ''
+         message = ''
+         return (str(type), int(lenght), str(message))
     
 #Calculate the challenge response
 def calculate_challenge_response(challenge):
@@ -121,6 +137,9 @@ def calculate_challenge_response(challenge):
     :param (str) challenge:            Challenge reçu
 	:return (srt)challenge_response:   Réponse au challenge
     """
+    random.seed(challenge)
+    challenge_response = random.randint(1000, 9999)
+    return str(challenge_response)
 
     
 #Ask for a new connection with a micro:bit of the same group
@@ -132,6 +151,10 @@ def establish_connexion(key):
     :param (str) key:                  Clé de chiffrement
 	:return (srt)challenge_response:   Réponse au challenge
     """
+    try:
+        
+    except:
+         return None
 
 def main():
     while True:
