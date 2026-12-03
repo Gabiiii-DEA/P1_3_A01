@@ -9,6 +9,50 @@ import speech
 
 radio.on()
 radio.config(group=1)
+set.volume(100)
+connexion_established = False
+key = "LARP"
+connexion_key = None
+baby_state = 0
+
+
+
+#CREATION DU NONCE
+
+nonce = random.randint(1000,9999)
+while nonce in nonce_list: 
+     nonce = random.randint(1000,9999)
+
+
+
+     
+nonce_list = []
+
+challenge = random.randint(1000,9999)
+content = str(challenge + ':' + str(nonce))
+content_lenght = len(content)
+
+send_packet(key, 0x01, content)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def hashing(string):
@@ -159,7 +203,7 @@ def establish_connexion(key):
 def main():
     while True:
 
-        
+
         lumiere = display.read_light_level()
         gesture = accelerometer.current_gesture()
         microphone.set_threshold(SoundEvent.QUIET, 115)

@@ -21,22 +21,14 @@ connexion_key = None
 baby_state = 0
 
 
-
-nonce = random.randint(1000,9999)
-nonce_list = []
-challenge = random.randint(1000,9999)
-
-
-content = str(challenge + ':' + str(nonce))
-content_lenght = len(content)
-
-send_packet(key, 0x01, content)
-t, l, m = unpack_data(msg, key)    
+t, l, m = receive_packet(msg,key) 
 m = m.split(':')
 
 if m[1] not in nonce_list : 
-    nonce_list.add(m[1])
-    calculate_challenge_response(m[0])
+    nonce_list.append(m[1])
+    send_packet(key, 0x01, respond_to_connexion_request(key))
+    new_chall = calculate_challenge_response(m[0])         
+    connection_key = str(key + new_chall)
 
 
 
@@ -114,6 +106,10 @@ def send_packet(key, type, content):
            (str) content:   Données à envoyer
 	:return none
     """
+    nonce = random.randint(1000,9999)
+    while nonce in nonce_list: 
+     nonce = random.randint(1000,9999)
+    content = content + ':' + nonce
     packet_to_send = str(type + "|" + len(content) + "|" + content)
     encrypted_packet = vigenere(packet_to_send, key, False)
     radio.send(encrypted_packet)
@@ -155,7 +151,7 @@ def receive_packet(packet_received, key):
         return unpack_data(packet_received, key)
     except:
          type = ''
-         lenght = ''
+         lenght = 0
          message = ''
          return (str(type), int(lenght), str(message))
     
@@ -181,7 +177,13 @@ def respond_to_connexion_request(key):
     :param (str) key:                   Clé de chiffrement
 	:return (srt) challenge_response:   Réponse au challenge
     """
-      
+    new_chall = calculate_challenge_response(m[0])         
+    hash = hashing(new_chall)
+    nonce = random.randint(1000,9999)
+    while nonce in nonce_list: 
+        nonce = random.randint(1000,9999)
+    content = str(nonce + ':' + calculate_challenge_response(m[0]))
+    return content
 
 
 def main():
