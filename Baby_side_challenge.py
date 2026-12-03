@@ -19,22 +19,9 @@ baby_state = 0
 
 #CREATION DU NONCE
 
-nonce = random.randint(1000,9999)
-while nonce in nonce_list: 
-     nonce = random.randint(1000,9999)
-
-
-
-
 nonce_list = []
 
 challenge = random.randint(1000,9999)
-content = str(challenge + ':' + str(nonce))
-content_lenght = len(content)
-
-send_packet(key, 0x01, content)
-
-
 
 
 
@@ -152,8 +139,12 @@ def unpack_data(encrypted_packet, key):
     tab = decrypted_packet.split("|")
     type = tab[0]
     length = tab[1]
-    message = tab[2] 
-    return (type, length, message)
+    msg = tab[2].split(":")
+    if msg[1] not in nonce_list :
+        nonce_list.append(msg[1])
+        message = msg[0]
+        return (str(type), int(length), str(message))
+
 
 
 #Unpack the packet, check the validity and return the type, length and content
@@ -204,47 +195,58 @@ def establish_connexion(key):
     except:
          return None
 
+def vérification():
+    if hash == m :
+        connexion_key = (str(key) + str(new_chall))
+        return True
+    else :
+        return False
+    
 
 
 
-connexion_key = 0
+
 
 
 def main():
 
-    
+    if pin_logo.is_touched():
 
-    while True:
+        send_packet(key, 0x01, content)
+        t, l, m = receive_packet(msg,key) 
+        new_chall = calculate_challenge_response(challenge)
+        hash = hashing(new_chall)
+        vérification()
 
-
-        lumiere = display.read_light_level()
-        gesture = accelerometer.current_gesture()
-        microphone.set_threshold(SoundEvent.QUIET, 115)
-        microphone.set_threshold(SoundEvent.LOUD, 150)
+        while vérification() == True:
+            lumiere = display.read_light_level()
+            gesture = accelerometer.current_gesture()
+            microphone.set_threshold(SoundEvent.QUIET, 115)
+            microphone.set_threshold(SoundEvent.LOUD, 150)
 
         
 #CODE EVEIL SON (ENFANT) par Sam LEMAIRE.
 
 
-        while microphone.current_event() == SoundEvent.QUIET : 
-            send_packet(connexion_key, 0x02, 'PasDeBruit')
-        while microphone.current_event() == SoundEvent.LOUD :
-            send_packet(connexion_key, 0x03, 'DuBruit')
+            while microphone.current_event() == SoundEvent.QUIET : 
+                send_packet(connexion_key, 0x02, 'PeuDeBruit')
+            while microphone.current_event() == SoundEvent.LOUD :
+                send_packet(connexion_key, 0x03, 'DuBruit')
 
 
 #CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE.
         
 
-        while gesture == 'shake':
-            send_packet(connexion_key, 0x03, 'shake')
-            if gesture == 'shake':
-                send_packet(connexion_key, 0x03, 'shake_x2')
-        while gesture == 'freefall':
-            send_packet(connexion_key, 0x03, 'freefall')
+            while gesture == 'shake':
+                send_packet(connexion_key, 0x03, 'shake')
+                if gesture == 'shake':
+                    send_packet(connexion_key, 0x03, 'shake_x2')
+            while gesture == 'freefall':
+                send_packet(connexion_key, 0x03, 'freefall')
 
 
 #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
     
         
-        while lumiere >= 100 :
-            send_packet(connexion_key, 0x03, 'Lumière')
+            while lumiere >= 100 :
+                send_packet(connexion_key, 0x03, 'Lumière')

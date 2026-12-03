@@ -196,7 +196,6 @@ def main():
 
 
 
-        lumiere = display.read_light_level()
 
         
         menuOpen = False
@@ -258,7 +257,7 @@ def main():
                 sleep(400)
 
 
-                if mm == "PasDeBruit" :  #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
+                if mm == "PeuDeBruit" :  #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
 
                     display.show(" Agiter ")
 
