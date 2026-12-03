@@ -157,125 +157,149 @@ def respond_to_connexion_request(key):
 
 def main():
 
-    menuOpen = False
-    resetOption = False
-    count = 0
-    amountOfMilk = 0
-
-    input_code = ""
-    secret_key = 739
-    counter = 1
-    password = False
+    while True:
 
 
-    dodo = radio.receive()
-    if dodo == "Test1" :
-    
-        for j in range(3) :
+        message = radio.receive()
+        lumiere = display.read_light_level()
+
+
+        menuOpen = False
+        resetOption = False
+        count = 0
+        amountOfMilk = 0
+
+        input_code = ""
+        secret_key = 739
+        counter = 1
+        password = False
+
+
+#CODE EVEIL SON (PARENT) par Sam LEMAIRE.
+
+
+        if message == "Test1" :
+        
+            for j in range(3) :
+                speaker.on()
+                music.play(music.DADADADUM)
+                for i  in range(5) :
+                    display.show(Image( '50905:'
+                                '50905:'
+                                '50905:'
+                                '00000:'
+                                '50905'))
+                    sleep(400)
+                    display.clear()
+                    sleep(400)
+                display.show(" Agiter ")
+                speaker.off
+        if message == "Test2":
             speaker.on()
-            music.play(music.DADADADUM)
-            for i  in range(5) :
-                display.show(Image( '50905:'
-                            '50905:'
-                            '50905:'
-                            '00000:'
-                            '50905'))
-                sleep(400)
-                display.clear()
-                sleep(400)
-            display.show(" Agiter ")
-            speaker.off
-    if dodo == "Test2":
-        speaker.on()
-        music.play(music.BADDY)
-        display.show(" Mouvement ")
+            music.play(music.BADDY)
+            display.show(" Mouvement ")
 
-
-while True:
-    packet = radio.receive()
-
-    if packet:
-        decrypted = vigenere(packet, KEY, True)
-
-        print("Received :", packet)
-        print("Decrypted:", decrypted)
-
-        display.scroll(decrypted)
-
-
-        #CODE PARTIE INTERFACE / DE ANDRADE GABRIEL    
-        while True:
-
-            if button_a.is_pressed() and resetOption == False:
-                display.clear()
-                count = 1
-                display.show(count)
-                menuOpen = True
-
-            while menuOpen == True:
-                if button_a.is_pressed():
-                    display.clear()
-                    count -= 1
-                    display.show(count)
-                    sleep(500)
-                    print(count)
-                        
-                elif button_b.is_pressed():
-                    display.clear()
-                    count += 1
-                    display.show(count)
-                    sleep(500)
-                    print(count)
             
-                elif pin_logo.is_touched():
-                    start_time = time.ticks_ms()
-                    while pin_logo.is_touched():
-                        if time.ticks_ms() >= 2000:
-                            display.clear()
-                            amountOfMilk += count
-                            break
-                    sleep(1000)
-                    display.scroll("Value :")
-                    display.scroll(amountOfMilk)
-                    menuOpen = False
-                    break
-
-            if button_b.is_pressed() and menuOpen == False:
-                display.scroll("Reset?")
-                resetOption = True
+#CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
                 
-            while resetOption == True:
-                if button_a.is_pressed():
-                    display.clear()
-                    display.scroll("Cancelled")
-                    resetOption = False
-                    break
-                        
-                elif button_b.is_pressed():
-                    display.clear()
-                    amountOfMilk = 0
-                    display.scroll("Count reset")
-                    resetOption = False
-                    break
 
-            if pin_logo.is_touched():
+        if message == "freefall" :
+            while not pin_logo.is_touched():
+                music.play(music.DADADADUM)
+                for i  in range(5) :
+                        display.show(Image.SKULL)
+                                    
+                        sleep(400)
+                        display.clear()
+                        sleep(400)
+                display.show(' BEBI mort ')
+        if message == 'shake':
+            display.show(' bebe agite ')
+        if message == 'shake_x2' :
+            for i  in range(5) :
+                music.play(music.DADADADUM)
+                display.show(Image( '50905:'
+                                    '50905:'
+                                    '50905:'
+                                    '00000:'
+                                    '50905'))
+                sleep(400)
                 display.clear()
-                display.scroll("Value is ")
-                display.show(amountOfMilk)
+                sleep(400)
+                display.show(' eveil ')
 
-        microphone.set_threshold(SoundEvent.QUIET, 115)
-        microphone.set_threshold(SoundEvent.LOUD, 150)
-        if microphone.current_event() == SoundEvent.QUIET : 
-            radio.send("Test1")
-        if microphone.current_event() == SoundEvent.LOUD :
-            radio.send("Test2")
 
-#CODE EVEIL MOUVEMENT (PARENT)
+#DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
 
-gesture = accelerometer.current_gesture()
-if gesture == 'shake':
-    radio.send('shake')
-    if gesture == 'shake':
-        radio.send('shake_x2')
-if gesture == 'freefall':
-    radio.send('freefall')
+
+        while lumiere >= 100 :
+            display.show(Image( '99999:'
+                            '09990:'
+                            '00000:'
+                            '09990:'
+                            '90909' ))
+            sleep(400)
+            display.clear()
+            sleep(400)
+            display.show(' LAMPE ')
+
+
+    #CODE PARTIE INTERFACE / DE ANDRADE GABRIEL    
+
+
+        if button_a.is_pressed() and resetOption == False:
+            display.clear()
+            count = 1
+            display.show(count)
+            menuOpen = True
+
+        while menuOpen == True:
+            if button_a.is_pressed():
+                display.clear()
+                count -= 1
+                display.show(count)
+                sleep(500)
+                print(count)
+                    
+            elif button_b.is_pressed():
+                display.clear()
+                count += 1
+                display.show(count)
+                sleep(500)
+                print(count)
+        
+            elif pin_logo.is_touched():
+                start_time = time.ticks_ms()
+                while pin_logo.is_touched():
+                    if time.ticks_ms() >= 2000:
+                        display.clear()
+                        amountOfMilk += count
+                        break
+                sleep(1000)
+                display.scroll("Value :")
+                display.scroll(amountOfMilk)
+                menuOpen = False
+                break
+
+        if button_b.is_pressed() and menuOpen == False:
+            display.scroll("Reset?")
+            resetOption = True
+            
+        while resetOption == True:
+            if button_a.is_pressed():
+                display.clear()
+                display.scroll("Cancelled")
+                resetOption = False
+                break
+                    
+            elif button_b.is_pressed():
+                display.clear()
+                amountOfMilk = 0
+                display.scroll("Count reset")
+                resetOption = False
+                break
+
+        if pin_logo.is_touched():
+            display.clear()
+            display.scroll("Value is ")
+            display.show(amountOfMilk)

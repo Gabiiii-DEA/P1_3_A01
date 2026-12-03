@@ -135,9 +135,36 @@ def establish_connexion(key):
 
 def main():
     while True:
+
+        
+        lumiere = display.read_light_level()
+        gesture = accelerometer.current_gesture()
         microphone.set_threshold(SoundEvent.QUIET, 115)
         microphone.set_threshold(SoundEvent.LOUD, 150)
-        if microphone.current_event() == SoundEvent.QUIET : 
+
+        
+#CODE EVEIL SON (ENFANT) par Sam LEMAIRE.
+
+
+        while microphone.current_event() == SoundEvent.QUIET : 
             radio.send("Test1")
-        if microphone.current_event() == SoundEvent.LOUD :
+        while microphone.current_event() == SoundEvent.LOUD :
             radio.send("Test2")
+
+
+#CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE.
+        
+
+        while gesture == 'shake':
+            radio.send('shake')
+            if gesture == 'shake':
+                radio.send('shake_x2')
+        while gesture == 'freefall':
+            radio.send('freefall')
+
+
+#DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+    
+        
+        while lumiere >= 100 :
+            radio.send( 'LAMPE ')
