@@ -20,13 +20,13 @@ connexion_key = None
 
 baby_state = 0
 
-
+nonce_list
 t, l, m = receive_packet(msg,key) 
 m = m.split(':')
 
 if m[1] not in nonce_list : 
     nonce_list.append(m[1])
-    send_packet(key, 0x01, respond_to_connexion_request(key))
+    send_packet(connection_key, 0x01, respond_to_connexion_request(key))
     new_chall = calculate_challenge_response(m[0])         
     connection_key = str(key + new_chall)
 
@@ -108,8 +108,9 @@ def send_packet(key, type, content):
     """
     nonce = random.randint(1000,9999)
     while nonce in nonce_list: 
-     nonce = random.randint(1000,9999)
-    content = content + ':' + nonce
+        nonce = random.randint(1000,9999)
+    nonce_list.append(nonce)
+    content = content + ':' + str(nonce)
     packet_to_send = str(type + "|" + len(content) + "|" + content)
     encrypted_packet = vigenere(packet_to_send, key, False)
     radio.send(encrypted_packet)
@@ -130,7 +131,8 @@ def unpack_data(encrypted_packet, key):
     tab = decrypted_packet.split("|")
     type = tab[0]
     length = tab[1]
-    message = tab[2] 
+    msg = tab[2].split(":")
+    message = msg[0]
     return (str(type), int(length), str(message))
 
 def receive_packet(packet_received, key):
