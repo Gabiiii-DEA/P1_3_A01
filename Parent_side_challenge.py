@@ -15,10 +15,30 @@ radio.on()
 radio.config(group=1)
 set.volume(100)
 connexion_established = False
-key = "KEYWORD"
+key = "LARP"
 connexion_key = None
-nonce_list = set()
+
 baby_state = 0
+
+
+
+nonce = random.randint(1000,9999)
+nonce_list = []
+challenge = random.randint(1000,9999)
+
+
+content = str(challenge + ':' + str(nonce))
+content_lenght = len(content)
+
+send_packet(key, 0x01, content)
+t, l, m = unpack_data(msg, key)    
+m = m.split(':')
+
+if m[1] not in nonce_list : 
+    nonce_list.add(m[1])
+    calculate_challenge_response(m[0])
+
+
 
 def hashing(string):
 	"""
@@ -83,7 +103,7 @@ def vigenere(message, key, decryption=False):
         else:
             text += char
     return text
-    
+
 def send_packet(key, type, content):
     """
     Envoi de données fournies en paramètres
@@ -115,9 +135,11 @@ def unpack_data(encrypted_packet, key):
     type = tab[0]
     length = tab[1]
     message = tab[2] 
-    return (type, length, message)
+    return (str(type), int(length), str(message))
 
 def receive_packet(packet_received, key):
+
+
     """
     Traite les paquets reçus via l'interface radio du micro:bit
     Cette fonction utilise la fonction unpack_data pour renvoyer les différents champs du message passé en paramètre
