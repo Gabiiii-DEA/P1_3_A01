@@ -129,6 +129,14 @@ def receive_packet(packet_received, key):
             (int)lenght:           Longueur de la donnée en caractère
             (str) message:         Données reçue
     """
+    try :
+        return unpack_data(packet_received, key)
+    except:
+         type = ''
+         lenght = ''
+         message = ''
+         return (str(type), int(lenght), str(message))
+
     
 
 #Calculate the challenge response
@@ -139,10 +147,10 @@ def calculate_challenge_response(challenge):
     :param (str) challenge:            Challenge reçu
 	:return (srt)challenge_response:   Réponse au challenge
     """
-    random.seed(challenge)
-    random.randint(0, 99999)
-    challenge_response = random.randint(0, 99999)
-    return challenge_response
+    
+    
+    challenge_response = random.seed(challenge)
+    return str(challenge_response)
 
 
 #Respond to a connexion request by sending the hash value of the number received
@@ -154,6 +162,21 @@ def respond_to_connexion_request(key):
     :param (str) key:                   Clé de chiffrement
 	:return (srt) challenge_response:   Réponse au challenge
     """
+
+#Ask for a new connection with a micro:bit of the same group
+def establish_connexion(key):
+    """
+    Etablissement de la connexion avec l'autre micro:bit
+    Si il y a une erreur, la valeur de retour est vide
+
+    :param (str) key:                  Clé de chiffrement
+	:return (srt)challenge_response:   Réponse au challenge
+    """
+
+
+
+
+
 
 def main():
 
