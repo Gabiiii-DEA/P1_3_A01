@@ -20,15 +20,15 @@ connexion_key = None
 
 baby_state = 0
 
-nonce_list
+nonce_list = []
 t, l, m = receive_packet(msg,key) 
-m = m.split(':')
 
-if m[1] not in nonce_list : 
-    nonce_list.append(m[1])
-    send_packet(connection_key, 0x01, respond_to_connexion_request(key))
-    new_chall = calculate_challenge_response(m[0])         
-    connection_key = str(key + new_chall)
+
+
+    
+send_packet(connection_key, 0x01, respond_to_connexion_request(key))
+new_chall = calculate_challenge_response(m)         
+connection_key = str(key + new_chall)
 
 
 
@@ -132,8 +132,10 @@ def unpack_data(encrypted_packet, key):
     type = tab[0]
     length = tab[1]
     msg = tab[2].split(":")
-    message = msg[0]
-    return (str(type), int(length), str(message))
+    if msg[1] not in nonce_list :
+        nonce_list.append(msg[1])
+        message = msg[0]
+        return (str(type), int(length), str(message))
 
 def receive_packet(packet_received, key):
 
@@ -193,10 +195,10 @@ def main():
     while True:
 
 
-        message = radio.receive()
+
         lumiere = display.read_light_level()
 
-
+        
         menuOpen = False
         resetOption = False
         count = 0
@@ -204,50 +206,14 @@ def main():
 
 #CONNEXION ENTRE LES DEUX BE:BI
 
+        message = radio.receive()
+        tt, ll, mm = receive_packet(message, connection_key)
 
 
-#CODE EVEIL SON (PARENT) par Sam LEMAIRE.
+        if tt == 0x03 :
 
-
-        if message == "Test1" :
-        
-            for j in range(3) :
-                speaker.on()
-                music.play(music.DADADADUM)
-                for i  in range(5) :
-                    display.show(Image( '50905:'
-                                '50905:'
-                                '50905:'
-                                '00000:'
-                                '50905'))
-                    sleep(400)
-                    display.clear()
-                    sleep(400)
-                display.show(" Agiter ")
-                speaker.off
-        if message == "Test2":
-            speaker.on()
-            music.play(music.BADDY)
-            display.show(" Mouvement ")
-
-            
-#CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
-                
-
-        if message == "freefall" :
-            while not pin_logo.is_touched():
-                music.play(music.DADADADUM)
-                for i  in range(5) :
-                        display.show(Image.SKULL)
-                                    
-                        sleep(400)
-                        display.clear()
-                        sleep(400)
-                display.show(' BEBI mort ')
-        if message == 'shake':
-            display.show(' bebe agite ')
-        if message == 'shake_x2' :
             for i  in range(5) :
+                
                 music.play(music.DADADADUM)
                 display.show(Image( '50905:'
                                     '50905:'
@@ -257,22 +223,67 @@ def main():
                 sleep(400)
                 display.clear()
                 sleep(400)
-                display.show(' eveil ')
 
 
-#DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+                if mm == "DuBruit":   #CODE EVEIL SON (PARENT) par Sam LEMAIRE.  
 
+                    display.show(" Pleures ")
 
-        while lumiere >= 100 :
-            display.show(Image( '99999:'
-                            '09990:'
+                if mm == 'Lumière' :    #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+
+                    display.show(Image( '99999:'
+                                    '09990:'
+                                    '00000:'
+                                    '09990:'
+                                    '90909' ))
+                    sleep(400)
+                    display.clear()
+                    sleep(400)
+                    display.show(' LAMPE ')               
+
+ 
+
+        if tt == 0x02 :
+
+            for j in range(3) :
+
+                music.play(music.DADADADUM)                
+                display.show(Image( '50905:'
+                            '50905:'
+                            '50905:'
                             '00000:'
-                            '09990:'
-                            '90909' ))
-            sleep(400)
-            display.clear()
-            sleep(400)
-            display.show(' LAMPE ')
+                            '50905'))
+                sleep(400)
+                display.clear()
+                sleep(400)
+
+
+                if mm == "PasDeBruit" :  #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
+
+                    display.show(" Agiter ")
+
+                if mm == 'shake':   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                    display.show(' bebe agite ')
+
+                if mm == 'shake_x2' :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                    display.show(' eveil ')
+        if tt == 0x01 :
+
+            if mm == "freefall" :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                    while not pin_logo.is_touched():
+                        
+                        for i  in range(5) :
+                                display.show(Image.SKULL)
+                                            
+                                sleep(400)
+                                display.clear()
+                                sleep(400)
+                        display.show(' BEBI mort ')           
+            
+
+
+
+
 
 
     #CODE PARTIE INTERFACE POUR COMPTEUR DE LAIT / DE ANDRADE GABRIEL    

@@ -25,7 +25,7 @@ while nonce in nonce_list:
 
 
 
-     
+
 nonce_list = []
 
 challenge = random.randint(1000,9999)
@@ -120,7 +120,7 @@ def vigenere(message, key, decryption=False):
     
 def send_packet(key, type, content):
     """
-    Envoie de données fournie en paramètres
+    Envoi de données fournies en paramètres
     Cette fonction permet de construire, de chiffrer puis d'envoyer un paquet via l'interface radio du micro:bit
 
     :param (str) key:       Clé de chiffrement
@@ -128,10 +128,14 @@ def send_packet(key, type, content):
            (str) content:   Données à envoyer
 	:return none
     """
+    nonce = random.randint(1000,9999)
+    while nonce in nonce_list: 
+        nonce = random.randint(1000,9999)
+    nonce_list.append(nonce)
+    content = content + ':' + str(nonce)
     packet_to_send = str(type + "|" + len(content) + "|" + content)
     encrypted_packet = vigenere(packet_to_send, key, False)
     radio.send(encrypted_packet)
-
 #Decrypt and unpack the packet received and return the fields value
 def unpack_data(encrypted_packet, key):
     """
@@ -200,7 +204,16 @@ def establish_connexion(key):
     except:
          return None
 
+
+
+
+connexion_key = 0
+
+
 def main():
+
+    
+
     while True:
 
 
@@ -214,24 +227,24 @@ def main():
 
 
         while microphone.current_event() == SoundEvent.QUIET : 
-            radio.send("Test1")
+            send_packet(connexion_key, 0x02, 'PasDeBruit')
         while microphone.current_event() == SoundEvent.LOUD :
-            radio.send("Test2")
+            send_packet(connexion_key, 0x03, 'DuBruit')
 
 
 #CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE.
         
 
         while gesture == 'shake':
-            radio.send('shake')
+            send_packet(connexion_key, 0x03, 'shake')
             if gesture == 'shake':
-                radio.send('shake_x2')
+                send_packet(connexion_key, 0x03, 'shake_x2')
         while gesture == 'freefall':
-            radio.send('freefall')
+            send_packet(connexion_key, 0x03, 'freefall')
 
 
 #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
     
         
         while lumiere >= 100 :
-            radio.send( 'LAMPE ')
+            send_packet(connexion_key, 0x03, 'Lumière')
