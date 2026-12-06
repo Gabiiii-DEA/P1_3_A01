@@ -344,3 +344,13 @@ def main():
             display.clear()
             display.scroll("Value is ")
             display.show(amountOfMilk)
+
+#CODE TEMPERATURE (PARENT)par Lee Suminguit
+
+while True:
+    message = radio.receive()
+
+    if message == "WARNING":
+        display.scroll("CHAUD!")
+        display.show(Image.ANGRY)
+        sleep(2000)

@@ -250,3 +250,18 @@ def main():
         
             while lumiere >= 100 :
                 send_packet(connexion_key, 0x03, 'Lumière')
+
+#CODE TEMPERATURE (ENFANT) par Lee Suminguit
+
+DANGER = 30 
+
+while True:
+    temp = temperature()
+
+    if temp >= DANGER:
+        radio.send("WARNING")
+        display.show(Image.SKULL)
+    else:
+        display.show(Image.HAPPY)
+
+    sleep(1000)
