@@ -196,6 +196,7 @@ def establish_connexion(key):
          return None
 
 def vérification():
+    global connexion_key
     if hash == m :
         connexion_key = (str(key) + str(new_chall))
         return True
@@ -212,7 +213,7 @@ def main():
 
     if pin_logo.is_touched():
 
-        send_packet(key, 0x01, content)
+        send_packet(key, 0x01, challenge)
         t, l, m = receive_packet(msg,key) 
         new_chall = calculate_challenge_response(challenge)
         hash = hashing(new_chall)
