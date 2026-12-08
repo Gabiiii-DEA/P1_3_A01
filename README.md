@@ -2,13 +2,15 @@
 
 ## Tables des matières
 
-[Concept et but de ce projet](#concept-et-but-de-ce-projet)
+<ul>
+<li>[Concept et but de ce projet](#concept-et-but-de-ce-projet)
 </br>
-[Utilisation](#utilisation)
+<li>[Utilisation](#utilisation)
 </br>
-[Périphériques necéssaires](#périphériques-necéssaires)
+<li>[Périphériques necéssaires](#périphériques-necéssaires)
 </br>
-[Installation](#installation)
+<li>[Installation](#installation)
+</ul>
 
 ## Concept et but de ce projet
 <a name="Concept-Anchor"></a>
