@@ -2,9 +2,9 @@
 
 ## Tables des matières
 
-- [Différentes fonctionnalités](#différentes-fonctionnalités)
-
 - [Concept et but de ce projet](#concept-et-but-de-ce-projet)
+
+- [Différentes fonctionnalités](#différentes-fonctionnalités)
 
 - [Utilisation](#utilisation)
 
