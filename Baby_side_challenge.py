@@ -9,7 +9,6 @@ import speech
 
 radio.on()
 radio.config(group=1)
-set.volume(100)
 connexion_established = False
 key = "LARP"
 connexion_key = None
@@ -119,8 +118,8 @@ def send_packet(key, type, content):
     while nonce in nonce_list: 
         nonce = random.randint(1000,9999)
     nonce_list.append(nonce)
-    content = content + ':' + str(nonce)
-    packet_to_send = str(type + "|" + len(content) + "|" + content)
+    content = str(content) + ':' + str(nonce)
+    packet_to_send = str(type) + "|" + str(len(content)) + "|" + str(content)
     encrypted_packet = vigenere(packet_to_send, key, False)
     radio.send(encrypted_packet)
 #Decrypt and unpack the packet received and return the fields value
@@ -144,6 +143,8 @@ def unpack_data(encrypted_packet, key):
         nonce_list.append(msg[1])
         message = msg[0]
         return (str(type), int(length), str(message))
+    return ('', 0, '')
+    
 
 
 
@@ -164,7 +165,7 @@ def receive_packet(packet_received, key):
         return unpack_data(packet_received, key)
     except:
          type = ''
-         lenght = ''
+         lenght = 0
          message = ''
          return (str(type), int(lenght), str(message))
     
@@ -176,7 +177,7 @@ def calculate_challenge_response(challenge):
     :param (str) challenge:            Challenge reçu
 	:return (srt)challenge_response:   Réponse au challenge
     """
-    random.seed(challenge)
+    random.seed(int(challenge))
     challenge_response = random.randint(1000, 9999)
     return str(challenge_response)
 
@@ -190,11 +191,8 @@ def establish_connexion(key):
     :param (str) key:                  Clé de chiffrement
 	:return (srt)challenge_response:   Réponse au challenge
     """
-    try:
-        
-    except:
-         return None
 
+'''
 def vérification():
     global connexion_key
     if hash == m :
@@ -202,7 +200,7 @@ def vérification():
         return True
     else :
         return False
-    
+'''    
 
 
 
@@ -210,59 +208,72 @@ def vérification():
 
 
 def main():
+    challenge = random.randint(1000,9999)
 
-    if pin_logo.is_touched():
-
-        send_packet(key, 0x01, challenge)
-        t, l, m = receive_packet(msg,key) 
-        new_chall = calculate_challenge_response(challenge)
-        hash = hashing(new_chall)
-        vérification()
-
-        while vérification() == True:
-            lumiere = display.read_light_level()
-            gesture = accelerometer.current_gesture()
-            microphone.set_threshold(SoundEvent.QUIET, 115)
-            microphone.set_threshold(SoundEvent.LOUD, 150)
-
+    while True :
+        global connexion_key
+        msg = radio.receive()
+        if pin_logo.is_touched():
+            display.show('aa')
+            send_packet(key, 0x01, challenge)
+        if msg :
+                display.show('bb')
+                t, l, m = receive_packet(msg,key) 
+                new_chall = calculate_challenge_response(challenge)
+                hash = hashing(new_chall)
+                global connexion_key
+                if str(hash) == str(m) :
+                    display.show('dd')
+                    connexion_key = (str(key) + str(new_chall))    
         
-#CODE EVEIL SON (ENFANT) par Sam LEMAIRE.
-
-
-            while microphone.current_event() == SoundEvent.QUIET : 
-                send_packet(connexion_key, 0x02, 'PeuDeBruit')
-            while microphone.current_event() == SoundEvent.LOUD :
-                send_packet(connexion_key, 0x03, 'DuBruit')
-
-
-#CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE.
+                while connexion_key is not None:
+                    display.show('cc')
+                    lumiere = display.read_light_level()
+                    gesture = accelerometer.current_gesture()
+                    microphone.set_threshold(SoundEvent.QUIET, 115)
+                    microphone.set_threshold(SoundEvent.LOUD, 150)
         
-
-            while gesture == 'shake':
-                send_packet(connexion_key, 0x03, 'shake')
-                if gesture == 'shake':
-                    send_packet(connexion_key, 0x03, 'shake_x2')
-            while gesture == 'freefall':
-                send_packet(connexion_key, 0x03, 'freefall')
-
-
-#DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+                
+        #CODE EVEIL SON (ENFANT) par Sam LEMAIRE.
+        
+        
+                    if microphone.current_event() == SoundEvent.QUIET : 
+                        send_packet(connexion_key, 0x02, 'PeuDeBruit')
+                    if microphone.current_event() == SoundEvent.LOUD :
+                        send_packet(connexion_key, 0x03, 'DuBruit')
+        
+        
+        #CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE.
+                
+        
+                    if gesture == 'shake':
+                        send_packet(connexion_key, 0x03, 'shake')
+                        if gesture == 'shake':
+                            send_packet(connexion_key, 0x03, 'shake_x2')
+                    if gesture == 'freefall':
+                        send_packet(connexion_key, 0x03, 'freefall')
+        
+        
+        #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+            
+                
+                    if lumiere >= 100 :
+                       send_packet(connexion_key, 0x03, 'Lumière')
+while True :
+    main()
+    #CODE TEMPERATURE (ENFANT) par Lee Suminguit
+    '''
+    DANGER = 30 
     
-        
-            while lumiere >= 100 :
-                send_packet(connexion_key, 0x03, 'Lumière')
-
-#CODE TEMPERATURE (ENFANT) par Lee Suminguit
-
-DANGER = 30 
-
-while True:
-    temp = temperature()
-
-    if temp >= DANGER:
-        radio.send("WARNING")
-        display.show(Image.SKULL)
-    else:
-        display.show(Image.HAPPY)
-
-    sleep(1000)
+    while True:
+        temp = temperature()
+    
+        if temp >= DANGER:
+            radio.send("WARNING")
+            display.show(Image.SKULL)
+        else:
+            display.show(Image.HAPPY)
+    
+        sleep(1000)
+    
+    '''
