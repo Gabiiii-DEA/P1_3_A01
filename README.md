@@ -2,11 +2,12 @@
 
 ## Tables des matières
 
-
+<!-- START doctoc -->
 -[Concept et but de ce projet](#concept-et-but-de-ce-projet)
 -[Utilisation](#utilisation)
 -[Périphériques necéssaires](#périphériques-necéssaires)
 -[Installation](#installation)
+<!-- END doctoc -->
 
 ## Concept et but de ce projet
 <a name="Concept-Anchor"></a>
