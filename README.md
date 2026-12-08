@@ -79,4 +79,6 @@ Pour les détécteurs, tout se fait automatiquement. Les messages seront envoyé
 ## Installation
 Il suffit des les allumer et injecter les deux fichiers .py qui vous sont présentés dans les deux micro:bits.
 
+Pour le faire vous pouvez soit injecter le code dans un format .hex dans le drive du micro:bit ou à travers un site comme <a href="https://python.microbit.org/v/3">Micro:bit Python Editor</a>
+
 Le chois du Be:Bi parent et enfant vous est libre.
