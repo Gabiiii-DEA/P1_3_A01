@@ -8,7 +8,7 @@
 
 - [Utilisation](#utilisation)
 
-- [Périphériques necéssaires](#périphériques-necéssaires)
+- [Pré-requis](#pré-requis)
 
 - [Installation](#installation)
 
@@ -20,7 +20,6 @@ Le Be:Bi est capable d'évaluer l'[état d'éveil](#état-déveil) de votre enfa
 ## Différentes fonctionnalités
 
 ### État d'éveil
-<\hr>
 Le Be:Bi est capable d'évaluer l'état d'éveil d'un bébé par ses différentes fonctions de détéction inclus dans le Be:Bi enfant. Trois états d'éveil différents peuvent vous être communiqué sur l'écran LED du Be:Bi parent :
 
 - Bébé agité
@@ -42,7 +41,7 @@ D'autrepart, on utilise un Nonce pour éviter les attaques par rejeu, où un uti
 ### Comptines
 Le Be:Bi est aussi capable de jouer une comptine pour tenter de calmer l'enfant agité. Celle-ci est lancé automatiquement lorsque son état d'éveil est "Agité" ou "Très agité".
 
-### Détécteurs
+### Détécteurs différents 
 #### Détéction de mouvement
 Le détécteur de mouvement transmettra au parent différents état de mouvement de l'enfant au Be:Bi parent.
 
