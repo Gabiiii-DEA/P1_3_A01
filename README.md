@@ -3,13 +3,13 @@
 ## Tables des matières
 
 <ul>
-<li>[Concept et but de ce projet](#concept-et-but-de-ce-projet)
+<li>[Concept et but de ce projet](#concept-et-but-de-ce-projet)</li>
 </br>
-<li>[Utilisation](#utilisation)
+<li>[Utilisation](#utilisation)</li>
 </br>
-<li>[Périphériques necéssaires](#périphériques-necéssaires)
+<li>[Périphériques necéssaires](#périphériques-necéssaires)</li>
 </br>
-<li>[Installation](#installation)
+<li>[Installation](#installation)</li>
 </ul>
 
 ## Concept et but de ce projet
