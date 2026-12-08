@@ -3,8 +3,11 @@
 ## Tables des matières
 
 [Concept et but de ce projet](#concept-et-but-de-ce-projet)
+</br>
 [Utilisation](#utilisation)
+</br>
 [Périphériques necéssaires](#périphériques-necéssaires)
+</br>
 [Installation](#installation)
 
 ## Concept et but de ce projet
