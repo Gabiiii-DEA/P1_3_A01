@@ -20,6 +20,7 @@ Le Be:Bi est capable d'évaluer l'[état d'éveil](#état-déveil) de votre enfa
 ## Différentes fonctionnalités
 
 ### État d'éveil
+<\hr>
 Le Be:Bi est capable d'évaluer l'état d'éveil d'un bébé par ses différentes fonctions de détéction inclus dans le Be:Bi enfant. Trois états d'éveil différents peuvent vous être communiqué sur l'écran LED du Be:Bi parent :
 
 - Bébé agité
