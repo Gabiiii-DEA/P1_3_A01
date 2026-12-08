@@ -71,7 +71,7 @@ Pour les détécteurs, tout se fait automatiquement. Les messages seront envoyé
 
 ## Pré-requis
 
-- Un outil informatique pour injecter les deux fichiers .py
+- Un outil informatique pour injecter les deux fichiers .py à travers <a href="https://python.microbit.org/v/3">Micro:bit Python Editor</a>
 - Deux micro:bits
 - Un cable USB A vers micro B
 - De préference une batterie pour pouvoir utiliser les micro:bits sans qu'ils soient branchés
