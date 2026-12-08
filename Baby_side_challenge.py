@@ -204,27 +204,28 @@ def vérification():
 
 
 
+def connexion() :
+    challenge = random.randint(1000,9999)
+    global connexion_key
 
+    while True :   
+        msg = radio.receive()        
+        if pin_logo.is_touched():           
+            send_packet(key, 0x01, challenge)
+        if msg :
+                t, l, m = receive_packet(msg,key) 
+                new_chall = calculate_challenge_response(challenge)
+                chall_hash = hashing(new_chall)    
+                if str(chall_hash) == str(m) :
+                    connexion_key = (str(key) + str(new_chall)) 
+                    send_packet(connexion_key, 0x01, 'ok')
+                    return True   
+        
 
 
 def main():
-    challenge = random.randint(1000,9999)
-
-    while True :
-        global connexion_key
-        msg = radio.receive()
-        if pin_logo.is_touched():
-            display.show('aa')
-            send_packet(key, 0x01, challenge)
-        if msg :
-                display.show('bb')
-                t, l, m = receive_packet(msg,key) 
-                new_chall = calculate_challenge_response(challenge)
-                hash = hashing(new_chall)
-                global connexion_key
-                if str(hash) == str(m) :
-                    display.show('dd')
-                    connexion_key = (str(key) + str(new_chall))    
+    if connexion() is True :
+        while True :
         
                 while connexion_key is not None:
                     display.show('cc')
