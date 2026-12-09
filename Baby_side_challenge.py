@@ -232,11 +232,14 @@ def connexion() :
 def main():
     if connexion() is True :
         while True :
+                TEMP_MIN = 12
+                TEMP_MAX = 30
                 display.show(Image.YES)
                 lumiere = display.read_light_level()
                 gesture = accelerometer.current_gesture()
                 microphone.set_threshold(SoundEvent.QUIET, 225)
                 microphone.set_threshold(SoundEvent.LOUD, 150)
+                temp = temperature()
     
             
     #CODE EVEIL SON (ENFANT) par Sam LEMAIRE.
@@ -268,38 +271,24 @@ def main():
             
                 if lumiere >= 100 :
                     send_packet(connexion_key, 0x03, 'Lumière')
-while True :
-    main()
+                if temp < TEMP_MIN:
+                
+                                    send_packet(
+                                        connexion_key,
+                                        0x04,
+                                        "FROID:"
+                                    )
+                
+                        # temperature trop haut!!!
+                
+                elif temp > TEMP_MAX:
+                
+                                    send_packet(
+                                        connexion_key,
+                                        0x05,
+                                        "CHAUD"
+                                    )
     #CODE TEMPERATURE (ENFANT) par Lee Suminguit
 
-
-TEMP_MIN = 12
-TEMP_MAX = 30
-
-while True:
-
-        msg = radio.receive()
-
-# temperature trop bas!!!
-
-        temp = temperature()
-
-        if temp < TEMP_MIN:
-
-            send_packet(
-                connexion_key,
-                0x04,
-                "FROID:" + str(temp)
-            )
-
-# temperature trop haut!!!
-
-        elif temp > TEMP_MAX:
-
-            send_packet(
-                connexion_key,
-                0x05,
-                "CHAUD:" + str(temp)
-            )
-
-    #str(temp)=envoie la temp exacte.
+while True :
+    main()

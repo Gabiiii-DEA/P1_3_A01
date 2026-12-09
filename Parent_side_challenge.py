@@ -259,7 +259,10 @@ def main() :
                                 sleep(400)
                                 display.show(' LAMPE ')               
             
-            
+                            if content == 'CHAUD' :
+                                 display.show('CHAUD')
+                            if content == 'FROID' :
+                                 display.show('FROID')
             
                     if type == '2' :
             
@@ -367,16 +370,7 @@ def main() :
                 display.clear()
                 display.scroll("Value is ")
                 display.scroll(amountOfMilk)
-                                                                    #CODE TEMPERATURE chaud et froide (PARENT)par Lee Suminguit
-'''
-while True:
-    msg = radio.receive()
 
-    if msg:
-        display.scroll(msg)
-
-    sleep(100)
-'''
                         
 while True :
     main()
