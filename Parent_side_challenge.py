@@ -181,29 +181,24 @@ def respond_to_connexion_request(new_challenge):
 
 def connexion() :
     global connexion_key
-    while True :    
-            
-            
-            
+    while True :               
             while connexion_key is None :
                     msg = radio.receive()
                 
                     if msg :
                         display.show('aa')
                         
-                        t, l, m = receive_packet(msg,key)                                        
-                        new_challenge = calculate_challenge_response(m)         
-                        connexion_key = str(str(key) + str(new_challenge))
+                        type, length, challenge = receive_packet(msg,key)                                        
+                        new_challenge = calculate_challenge_response(challenge)         
                         send_packet(key, 0x01, respond_to_connexion_request(new_challenge))
             while connexion_key is  not None :
                 new_msg = radio.receive()
                 if new_msg :
-                    a, b, c = receive_packet(new_msg,connexion_key)    
-                    if c == 'ok' :
+                    type, length, approbation = receive_packet(new_msg,connexion_key)    
+                    if approbation == 'ok' :
+                        connexion_key = str(str(key) + str(new_challenge))
                         return True 
-                    else :
-                        connexion_key = None 
-                        return False
+
 
 
 def main() : 
@@ -218,164 +213,160 @@ def main() :
                         
 
     if connexion() is True  : 
-                                    
+        while True :              
+
+
+
+            display.show('bb')
+   
+            #CONNEXION ENTRE LES DEUX BE:BI
             
-        
-        
-                                display.show('bb')
-                                
-                                
-                                
-                                        
+            message = radio.receive()
+            if message :
+                    display.show('connexion')
+                    type, length, content = receive_packet(message, connexion_key)
+                    length 
+            
+                    if type == '3' :
+            
+                        for i  in range(5) :
                             
-                                #CONNEXION ENTRE LES DEUX BE:BI
-                                
-                                message = radio.receive()
-                                if message :
-                                        display.show('connexion')
-                                        type, length, content = receive_packet(message, connexion_key)
-                                        length 
-                                
-                                        if type == '3' :
-                                
-                                            for i  in range(5) :
-                                                
-                                                music.play(music.DADADADUM)
-                                                display.show(Image( '50905:'
-                                                                    '50905:'
-                                                                    '50905:'
-                                                                    '00000:'
-                                                                    '50905'))
-                                                sleep(400)
-                                                display.clear()
-                                                sleep(400)
-                                
-                                
-                                                if content == "DuBruit":   #CODE EVEIL SON (PARENT) par Sam LEMAIRE.  
-                                
-                                                    display.show(" Pleures ")
-                                
-                                                if content == 'Lumière' :    #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
-                                
-                                                    display.show(Image( '99999:'
-                                                                    '09990:'
-                                                                    '00000:'
-                                                                    '09990:'
-                                                                    '90909' ))
-                                                    sleep(400)
-                                                    display.clear()
-                                                    sleep(400)
-                                                    display.show(' LAMPE ')               
-                                
-                                
-                                
-                                        if type == '2' :
-                                
-                                            for j in range(3) :
-                                
-                                                music.play(music.DADADADUM)                
-                                                display.show(Image( '50905:'
-                                                            '50905:'
-                                                            '50905:'
-                                                            '00000:'
-                                                            '50905'))
-                                                sleep(400)
-                                                display.clear()
-                                                sleep(400)
-                                
-                                
-                                                if content == "PeuDeBruit" :  #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
-                                
-                                                    display.show(" Agiter ")
-                                
-                                                if content == 'shake':   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
-                                                    display.show(' bebe agite ')
-                                
-                                                if content == 'shake_x2' :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
-                                                    display.show(' eveil ')
-                                        if type == '1' :
-                                
-                                            if content == "freefall" :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
-                                                    while not pin_logo.is_touched():
+                            music.play(music.DADADADUM)
+                            display.show(Image( '50905:'
+                                                '50905:'
+                                                '50905:'
+                                                '00000:'
+                                                '50905'))
+                            sleep(400)
+                            display.clear()
+                            sleep(400)
+            
+            
+                            if content == "DuBruit":   #CODE EVEIL SON (PARENT) par Sam LEMAIRE.  
+            
+                                display.show(" Pleures ")
+            
+                            if content == 'Lumière' :    #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+            
+                                display.show(Image( '99999:'
+                                                '09990:'
+                                                '00000:'
+                                                '09990:'
+                                                '90909' ))
+                                sleep(400)
+                                display.clear()
+                                sleep(400)
+                                display.show(' LAMPE ')               
+            
+            
+            
+                    if type == '2' :
+            
+                        for j in range(3) :
+            
+                            music.play(music.DADADADUM)                
+                            display.show(Image( '50905:'
+                                        '50905:'
+                                        '50905:'
+                                        '00000:'
+                                        '50905'))
+                            sleep(400)
+                            display.clear()
+                            sleep(400)
+            
+            
+                            if content == "PeuDeBruit" :  #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
+            
+                                display.show(" Agiter ")
+            
+                            if content == 'shake':   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                                display.show(' bebe agite ')
+            
+                            if content == 'shake_x2' :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                                display.show(' eveil ')
+                    if type == '1' :
+            
+                        if content == "freefall" :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                                while not pin_logo.is_touched():
+                                    
+                                    for i  in range(5) :
+                                            display.show(Image.SKULL)
                                                         
-                                                        for i  in range(5) :
-                                                                display.show(Image.SKULL)
-                                                                            
-                                                                sleep(400)
-                                                                display.clear()
-                                                                sleep(400)
-                                                        display.show(' BEBI mort ')           
-                                            
-                                
-                                
-                                
-                                
-                                
-                                
-                                    #CODE PARTIE INTERFACE POUR COMPTEUR DE LAIT / DE ANDRADE GABRIEL    
-                                
-                                        menuOpen = False
-                                        resetOption = False
-                                        count = 0
-                                        amountOfMilk = 0
-                                
-                                        if button_a.is_pressed() and resetOption == False:
+                                            sleep(400)
                                             display.clear()
-                                            count = 1
-                                            display.show(count)
-                                            menuOpen = True
+                                            sleep(400)
+                                    display.show(' BEBI mort ')           
+                        
+            
+            
+            
+            
+            
+            
+                #CODE PARTIE INTERFACE POUR COMPTEUR DE LAIT / DE ANDRADE GABRIEL    
+            
+                    menuOpen = False
+                    resetOption = False
+                    count = 0
+                    amountOfMilk = 0
+            
+                    if button_a.is_pressed() and resetOption == False:
+                        display.clear()
+                        count = 1
+                        display.show(count)
+                        menuOpen = True
+            
+                    while menuOpen == True:
+                        if button_a.is_pressed():
+                            display.clear()
+                            count -= 1
+                            display.show(count)
+                            sleep(500)
+                            print(count)
                                 
-                                        while menuOpen == True:
-                                            if button_a.is_pressed():
-                                                display.clear()
-                                                count -= 1
-                                                display.show(count)
-                                                sleep(500)
-                                                print(count)
-                                                    
-                                            elif button_b.is_pressed():
-                                                display.clear()
-                                                count += 1
-                                                display.show(count)
-                                                sleep(500)
-                                                print(count)
-                                        
-                                            elif pin_logo.is_touched():
-                                                start_time = time.ticks_ms()
-                                                while pin_logo.is_touched():
-                                                    if time.ticks_ms() >= 2000:
-                                                        display.clear()
-                                                        amountOfMilk += count
-                                                        break
-                                                sleep(1000)
-                                                display.scroll("Value :")
-                                                display.scroll(amountOfMilk)
-                                                menuOpen = False
-                                                break
+                        elif button_b.is_pressed():
+                            display.clear()
+                            count += 1
+                            display.show(count)
+                            sleep(500)
+                            print(count)
+                    
+                        elif pin_logo.is_touched():
+                            start_time = time.ticks_ms()
+                            while pin_logo.is_touched():
+                                if time.ticks_ms() >= 2000:
+                                    display.clear()
+                                    amountOfMilk += count
+                                    break
+                            sleep(1000)
+                            display.scroll("Value :")
+                            display.scroll(amountOfMilk)
+                            menuOpen = False
+                            break
+            
+                    if button_b.is_pressed() and menuOpen == False:
+                        display.scroll("Reset?")
+                        resetOption = True
+                        
+                    while resetOption == True:
+                        if button_a.is_pressed():
+                            display.clear()
+                            display.scroll("Cancelled")
+                            resetOption = False
+                            break
                                 
-                                        if button_b.is_pressed() and menuOpen == False:
-                                            display.scroll("Reset?")
-                                            resetOption = True
-                                            
-                                        while resetOption == True:
-                                            if button_a.is_pressed():
-                                                display.clear()
-                                                display.scroll("Cancelled")
-                                                resetOption = False
-                                                break
-                                                    
-                                            elif button_b.is_pressed():
-                                                display.clear()
-                                                amountOfMilk = 0
-                                                display.scroll("Count reset")
-                                                resetOption = False
-                                                break
-                                
-                                        if pin_logo.is_touched():
-                                            display.clear()
-                                            display.scroll("Value is ")
-                                            display.show(amountOfMilk)
-                                                                                #CODE TEMPERATURE chaud et froide (PARENT)par Lee Suminguit
+                        elif button_b.is_pressed():
+                            display.clear()
+                            amountOfMilk = 0
+                            display.scroll("Count reset")
+                            resetOption = False
+                            break
+            
+                    if pin_logo.is_touched():
+                        display.clear()
+                        display.scroll("Value is ")
+                        display.show(amountOfMilk)
+                                                                            #CODE TEMPERATURE chaud et froide (PARENT)par Lee Suminguit
 
 while True:
     msg = radio.receive()

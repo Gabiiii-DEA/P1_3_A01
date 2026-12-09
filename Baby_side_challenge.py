@@ -213,10 +213,10 @@ def connexion() :
         if pin_logo.is_touched():           
             send_packet(key, 0x01, challenge)
         if msg :
-                t, l, m = receive_packet(msg,key) 
+                type, length, challenge_response = receive_packet(msg,key) 
                 new_chall = calculate_challenge_response(challenge)
                 chall_hash = hashing(new_chall)    
-                if str(chall_hash) == str(m) :
+                if str(chall_hash) == str(challenge_response) :
                     connexion_key = (str(key) + str(new_chall)) 
                     send_packet(connexion_key, 0x01, 'ok')
                     return True   
@@ -227,39 +227,38 @@ def main():
     if connexion() is True :
         while True :
         
-                while connexion_key is not None:
-                    display.show('cc')
-                    lumiere = display.read_light_level()
-                    gesture = accelerometer.current_gesture()
-                    microphone.set_threshold(SoundEvent.QUIET, 115)
-                    microphone.set_threshold(SoundEvent.LOUD, 150)
-        
-                
-        #CODE EVEIL SON (ENFANT) par Sam LEMAIRE.
-        
-        
-                    if microphone.current_event() == SoundEvent.QUIET : 
-                        send_packet(connexion_key, 0x02, 'PeuDeBruit')
-                    if microphone.current_event() == SoundEvent.LOUD :
-                        send_packet(connexion_key, 0x03, 'DuBruit')
-        
-        
-        #CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE.
-                
-        
-                    if gesture == 'shake':
-                        send_packet(connexion_key, 0x03, 'shake')
-                        if gesture == 'shake':
-                            send_packet(connexion_key, 0x03, 'shake_x2')
-                    if gesture == 'freefall':
-                        send_packet(connexion_key, 0x03, 'freefall')
-        
-        
-        #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+                display.show('cc')
+                lumiere = display.read_light_level()
+                gesture = accelerometer.current_gesture()
+                microphone.set_threshold(SoundEvent.QUIET, 115)
+                microphone.set_threshold(SoundEvent.LOUD, 150)
+    
             
-                
-                    if lumiere >= 100 :
-                       send_packet(connexion_key, 0x03, 'Lumière')
+    #CODE EVEIL SON (ENFANT) par Sam LEMAIRE.
+    
+    
+                if microphone.current_event() == SoundEvent.QUIET : 
+                    send_packet(connexion_key, 0x02, 'PeuDeBruit')
+                if microphone.current_event() == SoundEvent.LOUD :
+                    send_packet(connexion_key, 0x03, 'DuBruit')
+    
+    
+    #CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE.
+            
+    
+                if gesture == 'shake':
+                    send_packet(connexion_key, 0x03, 'shake')
+                    if gesture == 'shake':
+                        send_packet(connexion_key, 0x03, 'shake_x2')
+                if gesture == 'freefall':
+                    send_packet(connexion_key, 0x03, 'freefall')
+    
+    
+    #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+        
+            
+                if lumiere >= 100 :
+                send_packet(connexion_key, 0x03, 'Lumière')
 while True :
     main()
     #CODE TEMPERATURE (ENFANT) par Lee Suminguit
