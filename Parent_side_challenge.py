@@ -232,11 +232,11 @@ def main() :
                                 
                                 message = radio.receive()
                                 if message :
-                                        display.show('cc')
-                                        tt, ll, mm = receive_packet(message, connexion_key)
-                                        ll 
+                                        display.show('connexion')
+                                        type, length, content = receive_packet(message, connexion_key)
+                                        length 
                                 
-                                        if tt == '0x03' :
+                                        if type == '3' :
                                 
                                             for i  in range(5) :
                                                 
@@ -251,11 +251,11 @@ def main() :
                                                 sleep(400)
                                 
                                 
-                                                if mm == "DuBruit":   #CODE EVEIL SON (PARENT) par Sam LEMAIRE.  
+                                                if content == "DuBruit":   #CODE EVEIL SON (PARENT) par Sam LEMAIRE.  
                                 
                                                     display.show(" Pleures ")
                                 
-                                                if mm == 'Lumière' :    #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+                                                if content == 'Lumière' :    #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
                                 
                                                     display.show(Image( '99999:'
                                                                     '09990:'
@@ -269,7 +269,7 @@ def main() :
                                 
                                 
                                 
-                                        if tt == '0x02' :
+                                        if type == '2' :
                                 
                                             for j in range(3) :
                                 
@@ -284,18 +284,18 @@ def main() :
                                                 sleep(400)
                                 
                                 
-                                                if mm == "PeuDeBruit" :  #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
+                                                if content == "PeuDeBruit" :  #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
                                 
                                                     display.show(" Agiter ")
                                 
-                                                if mm == 'shake':   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                                                if content == 'shake':   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
                                                     display.show(' bebe agite ')
                                 
-                                                if mm == 'shake_x2' :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                                                if content == 'shake_x2' :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
                                                     display.show(' eveil ')
-                                        if tt == 0x01 :
+                                        if type == '1' :
                                 
-                                            if mm == "freefall" :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+                                            if content == "freefall" :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
                                                     while not pin_logo.is_touched():
                                                         
                                                         for i  in range(5) :
