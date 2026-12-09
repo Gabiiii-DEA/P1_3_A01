@@ -263,18 +263,20 @@ def main():
 while True :
     main()
     #CODE TEMPERATURE (ENFANT) par Lee Suminguit
-    '''
-    DANGER = 30 
-    
-    while True:
-        temp = temperature()
-    
-        if temp >= DANGER:
-            radio.send("WARNING")
-            display.show(Image.SKULL)
-        else:
-            display.show(Image.HAPPY)
-    
-        sleep(1000)
-    
-    '''
+
+
+TEMP_MIN = 12
+TEMP_MAX = 30
+
+while True:
+    temp = temperature()
+#trop froide
+    if temp < TEMP_MIN:
+        radio.send("FROID:" + str(temp))
+#trop chaud
+    elif temp > TEMP_MAX:
+        radio.send("CHAUD:" + str(temp))
+
+    sleep(2000)
+
+    #str(temp)=envoie la temp exacte.

@@ -375,17 +375,15 @@ def main() :
                                             display.clear()
                                             display.scroll("Value is ")
                                             display.show(amountOfMilk)
-                                                                                #CODE TEMPERATURE (PARENT)par Lee Suminguit
+                                                                                #CODE TEMPERATURE chaud et froide (PARENT)par Lee Suminguit
 
-                                
+while True:
+    msg = radio.receive()
 
-                                        if mm == "WARNING":
-                                            display.scroll("CHAUD!")
-                                            display.show(Image.ANGRY)
-                                            sleep(2000)
-                                            
-                                       
-                        
+    if msg:
+        display.scroll(msg)
+
+    sleep(100)
 
                         
 
