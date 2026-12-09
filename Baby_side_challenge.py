@@ -6,7 +6,7 @@ import speech
 #Can be used to filter the communication, only the ones with the same parameters will receive messages
 #radio.config(group=23, channel=2, address=0x11111111)
 #default : channel=7 (0-83), address = 0x75626974, group = 0 (0-255)
-
+#Configuration
 radio.on()
 radio.config(group=1)
 connexion_established = False
@@ -14,33 +14,11 @@ key = "LARP"
 connexion_key = None
 baby_state = 0
 
-
-
-#CREATION DU NONCE
-
+#Creation du nonce 
 nonce_list = []
 
 challenge = random.randint(1000,9999)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#Hashing
 def hashing(string):
 	"""
 	Hachage d'une chaîne de caractères fournie en paramètre.
@@ -75,7 +53,8 @@ def hashing(string):
 			x = -2
 		return str(x)
 	return ""
-    
+
+#Chiffrement Vigenere    
 def vigenere(message, key, decryption=False):
     text = ""
     key_length = len(key)
@@ -103,7 +82,7 @@ def vigenere(message, key, decryption=False):
         else:
             text += char
     return text
-    
+#Envoi Paquet   
 def send_packet(key, type, content):
     """
     Envoi de données fournies en paramètres
@@ -123,6 +102,7 @@ def send_packet(key, type, content):
     encrypted_packet = vigenere(packet_to_send, key, False)
     radio.send(encrypted_packet)
 #Decrypt and unpack the packet received and return the fields value
+#Reception Paquet
 def unpack_data(encrypted_packet, key):
     """
     Déballe et déchiffre les paquets reçus via l'interface radio du micro:bit
@@ -145,9 +125,6 @@ def unpack_data(encrypted_packet, key):
         return (str(type), int(length), str(message))
     return ('', 0, '')
     
-
-
-
 #Unpack the packet, check the validity and return the type, length and content
 def receive_packet(packet_received, key):
     """
@@ -201,10 +178,7 @@ def vérification():
     else :
         return False
 '''    
-
-        
-
-
+#Connexion
 def connexion() :
     challenge = random.randint(1000,9999)
     global connexion_key
@@ -228,7 +202,6 @@ def connexion() :
                     send_packet(connexion_key, 0x01, 'ok')
                     return True   
         
-
 def main():
     if connexion() is True :
         while True :
@@ -240,19 +213,12 @@ def main():
                 microphone.set_threshold(SoundEvent.QUIET, 225)
                 microphone.set_threshold(SoundEvent.LOUD, 150)
                 temp = temperature()
-    
-            
-    #CODE EVEIL SON (ENFANT) par Sam LEMAIRE.
-    
-    
-
+             
+ #CODE EVEIL SON (ENFANT) par Sam LEMAIRE
                 if microphone.current_event() == SoundEvent.LOUD :
                     send_packet(connexion_key, 0x03, 'DuBruit')
     
-    
-    #CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE.
-            
-    
+ #CODE EVEIL MOUVEMENT (ENFANT) par Sam LEMAIRE          
                 if gesture == 'shake':
                     send_packet(connexion_key, 0x03, 'shake')
                     display.show('shake')
@@ -265,30 +231,18 @@ def main():
                     send_packet(connexion_key, 0x01, 'freefall')
                     display.show('freefall')
     
-    
-    #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
-        
-            
+#DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE          
                 if lumiere >= 100 :
                     send_packet(connexion_key, 0x03, 'Lumière')
+
+#LA TEMPERATURE (ENFANT) par Lee Suminguit
+
+                        #si la température est trop basse.
                 if temp < TEMP_MIN:
-                
-                                    send_packet(
-                                        connexion_key,
-                                        0x04,
-                                        "FROID:"
-                                    )
-                
-                        # temperature trop haut!!!
-                
+                                    send_packet(connexion_key, 0x04, "FROID:")
+                        #si la température est trop élévée.
                 elif temp > TEMP_MAX:
-                
-                                    send_packet(
-                                        connexion_key,
-                                        0x05,
-                                        "CHAUD"
-                                    )
-    #CODE TEMPERATURE (ENFANT) par Lee Suminguit
+                                    send_packet(connexion_key, 0x05, "CHAUD")
 
 while True :
     main()

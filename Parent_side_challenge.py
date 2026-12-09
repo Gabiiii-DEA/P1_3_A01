@@ -5,12 +5,12 @@ import music
 import time
 import speech
 
-
 #Can be used to filter the communication, only the ones with the same parameters will receive messages
 #radio.config(group=23, channel=2, address=0x11111111)
 #default : channel=7 (0-83), address = 0x75626974, group = 0 (0-255)
 
 #Initialisation des variables du micro:bit
+#Configuration
 radio.config(group=1)
 radio.on()
 key = "LARP"
@@ -18,7 +18,7 @@ connexion_key = None
 msg = radio.receive()
 baby_state = 0
 nonce_list = []
-
+#Hashing
 def hashing(string):
 	"""
 	Hachage d'une chaîne de caractères fournie en paramètre.
@@ -53,7 +53,7 @@ def hashing(string):
 			x = -2
 		return str(x)
 	return ""
-    
+#Chiffrement Vigenere  
 def vigenere(message, key, decryption=False):
     text = ""
     key_length = len(key)
@@ -82,7 +82,7 @@ def vigenere(message, key, decryption=False):
         else:
             text += char
     return text
-
+#Paquets
 def send_packet(key, type, content):
     """
     Envoi de données fournies en paramètres
@@ -148,6 +148,7 @@ def receive_packet(packet_received, key):
          return (str(type), int(lenght), str(message))
     
 #Calculate the challenge response
+#Connexion
 def calculate_challenge_response(challenge):
     """
     Calcule la réponse au challenge initial de connection envoyé par l'autre micro:bit
@@ -178,7 +179,6 @@ def respond_to_connexion_request(new_challenge):
     content = str(hash) + ':' + str(nonce)
     return content
 
-
 def connexion() :
     global connexion_key
     while True :               
@@ -201,8 +201,7 @@ def connexion() :
                     else :
                         connexion_key = None
 
-
-
+#Programme Principal
 def main() : 
 
     global connexion_key
@@ -211,17 +210,12 @@ def main() :
     count = 0
     amountOfMilk = 0
 
-    
-                        
-
     if connexion() is True  : 
         while True :              
 
-
-
             display.show(Image.YES)
    
-            #CONNEXION ENTRE LES DEUX BE:BI
+ #Connexion Entre Les Deux Be:Bi
             
             message = radio.receive()
             if message :
@@ -242,12 +236,12 @@ def main() :
                             display.clear()
                             sleep(400)
             
-            
-                            if content == "DuBruit":   #CODE EVEIL SON (PARENT) par Sam LEMAIRE.  
+#CODE EVEIL SON (PARENT) par Sam LEMAIRE           
+                            if content == "DuBruit":  
             
                                 display.show(" Pleures ")
-            
-                            if content == 'Lumière' :    #DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE.
+#DETECTION DE LUMINOSITEE (ENFANT) par Sam LEMAIRE         
+                            if content == 'Lumière' :
             
                                 display.show(Image( '99999:'
                                                 '09990:'
@@ -258,7 +252,7 @@ def main() :
                                 display.clear()
                                 sleep(400)
                                 display.show(' LAMPE ')               
-            
+ #LA TEMPERATURE           
                             if content == 'CHAUD' :
                                  display.show('CHAUD')
                             if content == 'FROID' :
@@ -278,19 +272,19 @@ def main() :
                             display.clear()
                             sleep(400)
             
-            
-                            if content == "PeuDeBruit" :  #CODE EVEIL SON (PARENT) par Sam LEMAIRE.
+#CODE EVEIL SON (PARENT) par Sam LEMAIRE.            
+                            if content == "PeuDeBruit" :  
             
                                 display.show(" Agiter ")
-            
-                            if content == 'shake':   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+#CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.            
+                            if content == 'shake':   
                                 display.show(' bebe agite ')
-            
-                            if content == 'shake_x2' :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+#CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.           
+                            if content == 'shake_x2' :   
                                 display.show(' eveil ')
                     if type == '1' :
-            
-                        if content == "freefall" :   #CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.
+#CODE EVEIL MOUVEMENT (PARENT) par Sam LEMAIRE.            
+                        if content == "freefall" :   
                                 while not pin_logo.is_touched():
                                     
                                     for i  in range(5) :
@@ -300,15 +294,9 @@ def main() :
                                             display.clear()
                                             sleep(400)
                                     display.show(' BEBI mort ')           
-                        
-            
-            
-            
-            
-            
-            
-                #CODE PARTIE INTERFACE POUR COMPTEUR DE LAIT / DE ANDRADE GABRIEL    
-        
+                                    
+#CODE PARTIE INTERFACE POUR COMPTEUR DE LAIT / DE ANDRADE GABRIEL    
+#Interface Lait        
             menuOpen = False
             resetOption = False
             count = 0
@@ -370,7 +358,6 @@ def main() :
                 display.clear()
                 display.scroll("Value is ")
                 display.scroll(amountOfMilk)
-
                         
 while True :
     main()
