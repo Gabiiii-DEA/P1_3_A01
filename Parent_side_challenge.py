@@ -125,7 +125,7 @@ def unpack_data(encrypted_packet, key):
         nonce_list.append(msg[1])
         message = msg[0]
         return (str(type), int(length), str(message))
-    return ('', 0, '0')
+    return ('', 0, '10')
 def receive_packet(packet_received, key):
 
 
@@ -156,7 +156,8 @@ def calculate_challenge_response(challenge):
     :param (str) challenge:            Challenge reçu
 	:return (srt)challenge_response:   Réponse au challenge
     """
-    random.seed(int(challenge))
+    challenge = int(challenge)
+    random.seed(challenge)
     challenge_response = random.randint(1000, 9999)
     return str(challenge_response)
 
@@ -188,16 +189,21 @@ def connexion() :
                     if msg :
                         display.show('aa')
                         
-                        type, length, challenge = receive_packet(msg,key)                                        
-                        new_challenge = calculate_challenge_response(challenge)         
+                        type, length, challenge = receive_packet(msg,key)  
+                        print(challenge)
+                        challenge = int(challenge)
+                        new_challenge = calculate_challenge_response(challenge)   
                         send_packet(key, 0x01, respond_to_connexion_request(new_challenge))
+                        connexion_key = str(str(key) + str(new_challenge))
+                        print(new_challenge)
             while connexion_key is  not None :
                 new_msg = radio.receive()
                 if new_msg :
                     type, length, approbation = receive_packet(new_msg,connexion_key)    
                     if approbation == 'ok' :
-                        connexion_key = str(str(key) + str(new_challenge))
                         return True 
+                    else :
+                        connexion_key = None
 
 
 
@@ -304,70 +310,70 @@ def main() :
             
             
                 #CODE PARTIE INTERFACE POUR COMPTEUR DE LAIT / DE ANDRADE GABRIEL    
-            
-                    menuOpen = False
-                    resetOption = False
-                    count = 0
-                    amountOfMilk = 0
-            
-                    if button_a.is_pressed() and resetOption == False:
-                        display.clear()
-                        count = 1
-                        display.show(count)
-                        menuOpen = True
-            
-                    while menuOpen == True:
-                        if button_a.is_pressed():
-                            display.clear()
-                            count -= 1
-                            display.show(count)
-                            sleep(500)
-                            print(count)
-                                
-                        elif button_b.is_pressed():
-                            display.clear()
-                            count += 1
-                            display.show(count)
-                            sleep(500)
-                            print(count)
-                    
-                        elif pin_logo.is_touched():
-                            start_time = time.ticks_ms()
-                            while pin_logo.is_touched():
-                                if time.ticks_ms() >= 2000:
-                                    display.clear()
-                                    amountOfMilk += count
-                                    break
-                            sleep(1000)
-                            display.scroll("Value :")
-                            display.scroll(amountOfMilk)
-                            menuOpen = False
-                            break
-            
-                    if button_b.is_pressed() and menuOpen == False:
-                        display.scroll("Reset?")
-                        resetOption = True
+        
+            menuOpen = False
+            resetOption = False
+            count = 0
+            amountOfMilk = 0
+    
+            if button_a.is_pressed() and resetOption == False:
+                display.clear()
+                count = 1
+                display.show(count)
+                menuOpen = True
+    
+            while menuOpen == True:
+                if button_a.is_pressed():
+                    display.clear()
+                    count -= 1
+                    display.show(count)
+                    sleep(500)
+                    print(count)
                         
-                    while resetOption == True:
-                        if button_a.is_pressed():
-                            display.clear()
-                            display.scroll("Cancelled")
-                            resetOption = False
-                            break
-                                
-                        elif button_b.is_pressed():
-                            display.clear()
-                            amountOfMilk = 0
-                            display.scroll("Count reset")
-                            resetOption = False
-                            break
+                elif button_b.is_pressed():
+                    display.clear()
+                    count += 1
+                    display.show(count)
+                    sleep(500)
+                    print(count)
             
-                    if pin_logo.is_touched():
-                        display.clear()
-                        display.scroll("Value is ")
-                        display.show(amountOfMilk)
-                                                                            #CODE TEMPERATURE chaud et froide (PARENT)par Lee Suminguit
-
+                elif pin_logo.is_touched():
+                    start_time = time.ticks_ms()
+                    while pin_logo.is_touched():
+                        if time.ticks_ms() >= 2000:
+                            display.clear()
+                            amountOfMilk += count
+                            break
+                    sleep(1000)
+                    display.scroll("Value :")
+                    display.scroll(amountOfMilk)
+                    menuOpen = False
+                    break
+    
+            if button_b.is_pressed() and menuOpen == False:
+                display.scroll("Reset?")
+                resetOption = True
+                
+            while resetOption == True:
+                if button_a.is_pressed():
+                    display.clear()
+                    display.scroll("Cancelled")
+                    resetOption = False
+                    break
+                        
+                elif button_b.is_pressed():
+                    display.clear()
+                    amountOfMilk = 0
+                    display.scroll("Count reset")
+                    resetOption = False
+                    break
+    
+            if pin_logo.is_touched():
+                display.clear()
+                display.scroll("Value is ")
+                display.scroll(amountOfMilk)
+                                                                    #CODE TEMPERATURE chaud et froide (PARENT)par Lee Suminguit
+'''
 while True:
     msg = radio.receive()
 
@@ -375,7 +381,7 @@ while True:
         display.scroll(msg)
 
     sleep(100)
-
+'''
                         
-
-main()
+while True :
+    main()
