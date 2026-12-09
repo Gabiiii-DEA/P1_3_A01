@@ -17,7 +17,6 @@ key = "LARP"
 connexion_key = None
 msg = radio.receive()
 baby_state = 0
-
 nonce_list = []
 
 def hashing(string):
@@ -184,11 +183,8 @@ def connexion() :
     global connexion_key
     while True :               
             while connexion_key is None :
-                    msg = radio.receive()
-                
-                    if msg :
-                        display.show('aa')
-                        
+                    msg = radio.receive()               
+                    if msg :                        
                         type, length, challenge = receive_packet(msg,key)  
                         print(challenge)
                         challenge = int(challenge)
@@ -223,13 +219,12 @@ def main() :
 
 
 
-            display.show('bb')
+            display.show(Image.YES)
    
             #CONNEXION ENTRE LES DEUX BE:BI
             
             message = radio.receive()
             if message :
-                    display.show('connexion')
                     type, length, content = receive_packet(message, connexion_key)
                     length 
             

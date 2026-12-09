@@ -232,7 +232,7 @@ def connexion() :
 def main():
     if connexion() is True :
         while True :
-                display.show('cc')
+                display.show(Image.YES)
                 lumiere = display.read_light_level()
                 gesture = accelerometer.current_gesture()
                 microphone.set_threshold(SoundEvent.QUIET, 225)
