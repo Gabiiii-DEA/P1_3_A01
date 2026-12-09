@@ -268,14 +268,29 @@ TEMP_MIN = 12
 TEMP_MAX = 30
 
 while True:
-    temp = temperature()
-#trop froide
-    if temp < TEMP_MIN:
-        radio.send("FROID:" + str(temp))
-#trop chaud
-    elif temp > TEMP_MAX:
-        radio.send("CHAUD:" + str(temp))
 
-    sleep(2000)
+        msg = radio.receive()
+
+# temperature trop bas!!!
+
+        temp = temperature()
+
+        if temp < TEMP_MIN:
+
+            send_packet(
+                connexion_key,
+                0x04,
+                "FROID:" + str(temp)
+            )
+
+# temperature trop haut!!!
+
+        elif temp > TEMP_MAX:
+
+            send_packet(
+                connexion_key,
+                0x05,
+                "CHAUD:" + str(temp)
+            )
 
     #str(temp)=envoie la temp exacte.
